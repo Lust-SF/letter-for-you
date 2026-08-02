@@ -89,10 +89,33 @@
         <section class="button-section">
             <button class="appreciation-button" onclick="showCelebration()">Celebra Conmigo</button>
             <button class="gift-button" onclick="showFlower()">Un regalo para ti</button>
+            <button class="gift-button" id="open-modal-btn">August 1, 2026</button>
         </section>
 
         <!-- Confeti de celebración -->
         <div class="confetti" id="confetti"></div>
+
+        <!-- Modal emergente con carrusel -->
+        <div id="modal-backdrop" class="modal-backdrop">
+            <div class="modal" role="dialog" aria-modal="true">
+                <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
+                <div class="modal-content">
+                    <h2 class="modal-title">Feliz 01 de Agosto</h2>
+                    <p class="modal-desc">Hoy es un día especial, y quiero que sepas cuánto te amo. Aunque no pueda darte flores en persona, quiero que sepas que estás en mi corazón todos los días.</p>
+
+                    <div class="carousel" id="carousel">
+                        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
+                        <div class="carousel-track">
+                            <img src="assets//married_01.jpeg" class="carousel-slide active" alt="foto 1">
+                            <img src="assets//married_02.jpeg" class="carousel-slide" alt="foto 2">
+                            <img src="assets//rell.jpeg" class="carousel-slide" alt="foto 3">
+                            <img src="assets//image-flower.jpg" class="carousel-slide" alt="foto 4">
+                        </div>
+                        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script src="script.js"></script>
