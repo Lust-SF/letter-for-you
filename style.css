@@ -517,14 +517,17 @@ body {
     position: fixed;
     right: 20px;
     bottom: 20px;
-    z-index: 1001;
-    width: min(360px, calc(100vw - 32px));
+    z-index: -1;
+    width: min(320px, calc(100vw - 32px));
+    height: 352px;
     overflow: hidden;
     border-radius: 12px;
-    box-shadow: 0 12px 32px rgba(42, 25, 68, 0.28);
+    opacity: 0;
+    pointer-events: none;
 }
 
-.music-player iframe {
+.music-player iframe,
+.music-player #spotify-embed {
     display: block;
     width: 100%;
     height: 352px;
@@ -532,8 +535,262 @@ body {
     border-radius: 12px;
 }
 
+.smile-counter {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1002;
+    width: min(300px, calc(100vw - 32px));
+    padding: 14px 16px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    background: linear-gradient(145deg, rgba(42, 34, 65, 0.96), rgba(24, 31, 51, 0.96));
+    box-shadow: 0 12px 32px rgba(20, 15, 36, 0.3);
+    color: #fff;
+    text-align: center;
+    backdrop-filter: blur(12px);
+}
+
+.smile-counter-title {
+    margin-bottom: 10px;
+    color: #f0d8f3;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.smile-counter-values {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.smile-counter-unit {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.smile-counter-unit strong {
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+.smile-counter-unit small {
+    color: #c8bddb;
+    font-size: 0.65rem;
+}
+
+.intro-lock {
+    overflow: hidden;
+}
+
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080d16;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 52%;
+    background-color: #111a28;
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0 8%, rgba(0, 0, 0, 0.18) 10%, transparent 14% 20%),
+        linear-gradient(90deg, #080d16 0%, #202c3d 18%, #111a28 38%, #263348 53%, #101827 76%, #080d16 100%);
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.65);
+}
+
+.curtain-left {
+    left: 0;
+    border-right: 1px solid rgba(180, 203, 229, 0.14);
+}
+
+.curtain-right {
+    right: 0;
+    border-left: 1px solid rgba(180, 203, 229, 0.14);
+    transform: scaleX(-1);
+}
+
+.rain {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.65;
+    transition: opacity 0.5s ease;
+}
+
+.rain-drop {
+    position: absolute;
+    top: -90px;
+    width: 1px;
+    height: 58px;
+    background: linear-gradient(transparent, rgba(190, 218, 245, 0.64));
+    animation: rain-fall linear infinite;
+}
+
+@keyframes rain-fall {
+    to {
+        transform: translate3d(-32px, 115vh, 0);
+    }
+}
+
+.welcome-card {
+    position: relative;
+    z-index: 4;
+    width: min(440px, calc(100vw - 36px));
+    padding: 38px 34px 32px;
+    border: 1px solid rgba(184, 207, 232, 0.2);
+    border-radius: 22px;
+    background: rgba(15, 23, 35, 0.94);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65), 0 0 45px rgba(94, 135, 181, 0.12);
+    color: #eef4fb;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    animation: welcome-appear 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.welcome-eyebrow {
+    margin-bottom: 12px;
+    color: #9db8d7;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.welcome-card h2 {
+    margin-bottom: 12px;
+    font-size: clamp(1.7rem, 6vw, 2.2rem);
+}
+
+.welcome-copy {
+    margin: 0 auto 26px;
+    max-width: 320px;
+    color: #bdc9d8;
+    line-height: 1.6;
+}
+
+.welcome-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.welcome-button {
+    min-width: 130px;
+    padding: 12px 20px;
+    border: 1px solid rgba(173, 199, 229, 0.35);
+    border-radius: 999px;
+    color: #eef4fb;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-button:hover {
+    transform: translateY(-2px);
+}
+
+.welcome-button:focus-visible {
+    outline: 3px solid #b9d8fb;
+    outline-offset: 3px;
+}
+
+.welcome-button-primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, #567ba8, #354f70);
+    box-shadow: 0 8px 24px rgba(53, 91, 135, 0.35);
+}
+
+.welcome-button-secondary {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+@keyframes welcome-appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.intro-overlay.is-opening .welcome-card {
+    animation: welcome-dismiss 0.32s ease-in forwards;
+}
+
+.intro-overlay.is-opening .curtain-left {
+    animation: curtain-open-left 1.35s cubic-bezier(0.75, 0, 0.2, 1) forwards;
+}
+
+.intro-overlay.is-opening .curtain-right {
+    animation: curtain-open-right 1.35s cubic-bezier(0.75, 0, 0.2, 1) forwards;
+}
+
+.intro-overlay.is-opening .rain {
+    opacity: 0;
+}
+
+@keyframes welcome-dismiss {
+    to {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+}
+
+@keyframes curtain-open-left {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes curtain-open-right {
+    to {
+        transform: scaleX(-1) translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-card {
+        animation-duration: 0.01ms;
+    }
+
+    .intro-overlay.is-opening .welcome-card,
+    .intro-overlay.is-opening .curtain-left,
+    .intro-overlay.is-opening .curtain-right {
+        animation-duration: 0.01ms;
+    }
+
+    .rain-drop {
+        animation-duration: 4s !important;
+    }
+}
+
 @media (max-width: 480px) {
     .music-player {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .smile-counter {
         right: 12px;
         bottom: 12px;
     }

@@ -116,6 +116,74 @@ function showCelebration() {
 
 // Agregar event listeners para más interactividad
 document.addEventListener('DOMContentLoaded', () => {
+    const smileCounter = {
+        days: document.getElementById('smile-days'),
+        hours: document.getElementById('smile-hours'),
+        minutes: document.getElementById('smile-minutes'),
+        seconds: document.getElementById('smile-seconds')
+    };
+
+    if (smileCounter.days && smileCounter.hours && smileCounter.minutes && smileCounter.seconds) {
+        const startTime = Date.parse('2026-11-21T21:30:00-05:00');
+
+        const updateSmileCounter = () => {
+            const elapsedSeconds = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+            const days = Math.floor(elapsedSeconds / 86400);
+            const hours = Math.floor((elapsedSeconds % 86400) / 3600);
+            const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+            const seconds = elapsedSeconds % 60;
+
+            smileCounter.days.textContent = String(days);
+            smileCounter.hours.textContent = String(hours).padStart(2, '0');
+            smileCounter.minutes.textContent = String(minutes).padStart(2, '0');
+            smileCounter.seconds.textContent = String(seconds).padStart(2, '0');
+        };
+
+        updateSmileCounter();
+        window.setInterval(updateSmileCounter, 1000);
+    }
+
+    const introOverlay = document.getElementById('intro-overlay');
+    const introButtons = document.querySelectorAll('.welcome-button');
+    const rain = document.querySelector('.rain');
+
+    if (introOverlay && rain) {
+        for (let i = 0; i < 75; i++) {
+            const drop = document.createElement('span');
+            drop.className = 'rain-drop';
+            drop.style.left = `${Math.random() * 110}%`;
+            drop.style.animationDuration = `${0.65 + Math.random() * 0.8}s`;
+            drop.style.animationDelay = `${Math.random() * -2}s`;
+            rain.appendChild(drop);
+        }
+    }
+
+    if (introOverlay && introButtons.length) {
+        document.body.classList.add('intro-lock');
+        introButtons[0].focus();
+
+        introButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                if (introOverlay.classList.contains('is-opening')) return;
+
+                introOverlay.classList.add('is-opening');
+                introOverlay.setAttribute('aria-hidden', 'true');
+                introButtons.forEach((introButton) => {
+                    introButton.disabled = true;
+                });
+                spotifyPlayRequested = true;
+                if (spotifyControllerReady) spotifyController.play();
+
+                window.setTimeout(() => {
+                    introOverlay.remove();
+                    document.body.classList.remove('intro-lock');
+                    const openModalButton = document.getElementById('open-modal-btn');
+                    if (openModalButton) openModalButton.click();
+                }, 1400);
+            });
+        });
+    }
+
     // Animar estrellas al cargar
     const starsContainer = document.querySelector('.stars');
     for (let i = 0; i < 30; i++) {
@@ -240,6 +308,35 @@ style.innerHTML = `
     }
 `;
 document.head.appendChild(style);
+
+let spotifyController = null;
+let spotifyControllerReady = false;
+let spotifyPlayRequested = false;
+
+window.onSpotifyIframeApiReady = (iframeApi) => {
+    const spotifyEmbed = document.getElementById('spotify-embed');
+    if (!spotifyEmbed) return;
+
+    iframeApi.createController(spotifyEmbed, {
+        width: 320,
+        height: 352,
+        uri: 'spotify:playlist:0MO2zFk2HFeBgIPhKsdM2S'
+    }, (controller) => {
+        spotifyController = controller;
+        spotifyController.addListener('ready', () => {
+            spotifyControllerReady = true;
+            if (spotifyPlayRequested) spotifyController.play();
+        });
+    });
+};
+
+const spotifyApiScript = document.createElement('script');
+spotifyApiScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
+spotifyApiScript.async = true;
+spotifyApiScript.addEventListener('error', () => {
+    console.error('No se pudo cargar la API del reproductor de Spotify.');
+});
+document.head.appendChild(spotifyApiScript);
 
 // --- Modal y Carrusel ---
 (function(){

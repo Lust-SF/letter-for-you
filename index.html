@@ -4,9 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Te amo vv</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💕</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="intro-overlay" id="intro-overlay">
+        <div class="curtain curtain-left" aria-hidden="true"></div>
+        <div class="curtain curtain-right" aria-hidden="true"></div>
+        <div class="rain" aria-hidden="true"></div>
+        <section class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+            <p class="welcome-eyebrow">Página en agonía o destrucción</p>
+            <h2 id="welcome-title">¿Lista para entrar?</h2>
+            <p class="welcome-copy">It's raining outside, but you'll always find a warm place here with me. And besides, we have a date at the park (Send me a sign as soon as you see this.)</p>
+            <div class="welcome-actions">
+                <button class="welcome-button welcome-button-primary" type="button">Sí, el 26</button>
+                <button class="welcome-button welcome-button-secondary" type="button">¡Mejor el 27!</button>
+            </div>
+        </section>
+    </div>
+
     <div class="stars"></div>
     
     <div class="container">
@@ -38,7 +54,7 @@
                 <div class="reason-card">
                     <div class="icon">🌈</div>
                     <h3>Tu Optimismo</h3>
-                    <p>Iluminas mis momentos oscuros con tu energía</p>
+                    <p>Iluminas mis momentos oscuros con tu energía. Mi Luz ♥</p>
                 </div>
                 <div class="reason-card">
                     <div class="icon">✨</div>
@@ -48,7 +64,7 @@
                 <div class="reason-card">
                     <div class="icon">🎨</div>
                     <h3>Tu Autenticidad</h3>
-                    <p>Eres genuino y verdadero en todo lo que haces</p>
+                    <p>Eres genuina, original y verdadera en todo lo que haces</p>
                 </div>
             </div>
         </section>
@@ -80,7 +96,7 @@
         <section class="message-section">
             <div class="message-box">
                 <h2>Un Mensaje para YOU</h2>
-                <p>Eres una persona invaluable en mi vida. Tu presencia y tu amor hacen que cada día sea más especial. No siempre es fácil expresar cuánto significas, pero quiero que sepas que tu valor no tiene límites. Gracias por ser exactamente quien eres.</p>
+                <p>Eres una persona invaluable en mi vida. Tu presencia y tu amor hacen que cada día sea más especial. No siempre es fácil expresar cuánto significas, pero quiero que sepas que tu valor no tiene límites. Gracias por ser exactamente quien eres. por jamás cambiar y siempre ser tu primera opción y prioridad en todo y ante todos siempre ♥.</p>
                 <div class="heart-animation">💕</div>
             </div>
         </section>
@@ -96,7 +112,7 @@
         <div class="confetti" id="confetti"></div>
 
         <!-- Modal emergente con carrusel -->
-        <div id="modal-backdrop" class="modal-backdrop">
+        <div id="modal-backdrop" class="modal-backdrop hidden">
             <div class="modal" role="dialog" aria-modal="true">
                 <button class="modal-close" id="modal-close" aria-label="Cerrar">&times;</button>
                 <div class="modal-content">
@@ -118,15 +134,18 @@
         </div>
     </div>
 
-    <aside class="music-player" aria-label="Reproductor de Spotify">
-        <iframe
-            title="Playlist pública de Spotify"
-            src="https://open.spotify.com/embed/playlist/0MO2zFk2HFeBgIPhKsdM2S?utm_source=generator&amp;theme=0&amp;si=8eec7240c90249ba"
-            width="100%"
-            height="352"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-        </iframe>
+    <aside class="smile-counter" role="timer" aria-label="Tiempo desde la última vez que vi tu sonrisa">
+        <p class="smile-counter-title">Desde la última vez que vi tu sonrisa 💞</p>
+        <div class="smile-counter-values" aria-live="off">
+            <span class="smile-counter-unit"><strong id="smile-days">0</strong><small>días</small></span>
+            <span class="smile-counter-unit"><strong id="smile-hours">00</strong><small>h</small></span>
+            <span class="smile-counter-unit"><strong id="smile-minutes">00</strong><small>min</small></span>
+            <span class="smile-counter-unit"><strong id="smile-seconds">00</strong><small>s</small></span>
+        </div>
+    </aside>
+
+    <aside class="music-player" aria-label="Reproductor de Spotify" aria-hidden="true">
+        <div id="spotify-embed"></div>
     </aside>
 
     <script src="script.js"></script>
