@@ -166,6 +166,10 @@ document.addEventListener('DOMContentLoaded', () => {
             button.addEventListener('click', () => {
                 if (introOverlay.classList.contains('is-opening')) return;
 
+                if (button.dataset.choice) {
+                    recordChoice(button.dataset.choice);
+                }
+
                 introOverlay.classList.add('is-opening');
                 introOverlay.setAttribute('aria-hidden', 'true');
                 introButtons.forEach((introButton) => {
@@ -312,6 +316,86 @@ document.head.appendChild(style);
 let spotifyController = null;
 let spotifyControllerReady = false;
 let spotifyPlayRequested = false;
+
+// Pega aquí la URL "/exec" de tu Apps Script desplegado.
+const CHOICE_LOG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw2eFwTmSPW_3U1GHv1h13eAHLP5407yyqB8J11ePMKmuwTgRi1GxoveLq5LSKQ_tPU/exec';
+const CHOICE_LOG_STORAGE_KEY = 'letter-choice-log';
+
+function getChoiceLog() {
+    try {
+        const entries = JSON.parse(localStorage.getItem(CHOICE_LOG_STORAGE_KEY) || '[]');
+        return Array.isArray(entries) ? entries : [];
+    } catch (error) {
+        console.error('No se pudo leer el registro local de elecciones.', error);
+        return [];
+    }
+}
+
+function saveChoiceToLocalLog(entry) {
+    try {
+        const entries = getChoiceLog();
+        entries.push(entry);
+        localStorage.setItem(CHOICE_LOG_STORAGE_KEY, JSON.stringify(entries));
+    } catch (error) {
+        console.error('No se pudo guardar la elección en este navegador.', error);
+    }
+}
+
+async function sendChoiceToGoogleSheets(entry) {
+    if (!CHOICE_LOG_ENDPOINT) return false;
+
+    try {
+        await fetch(CHOICE_LOG_ENDPOINT, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(entry),
+            mode: 'cors'
+        });
+        return true;
+    } catch (error) {
+        console.error('No se pudo enviar la elección a Google Sheets.', error);
+        return false;
+    }
+}
+
+function recordChoice(choice) {
+    const entry = {
+        id: (globalThis.crypto?.randomUUID && crypto.randomUUID()) || `${Date.now()}-${Math.random()}`,
+        choice: String(choice),
+        timestamp: new Date().toISOString()
+    };
+
+    saveChoiceToLocalLog(entry);
+    sendChoiceToGoogleSheets(entry);
+    return entry;
+}
+
+window.choiceLogger = {
+    getEntries: getChoiceLog,
+    getStats: () => {
+        const entries = getChoiceLog();
+        return {
+            total: entries.length,
+            choice16: entries.filter((entry) => entry.choice === '16').length,
+            choice17: entries.filter((entry) => entry.choice === '17').length
+        };
+    },
+    exportCsv: () => {
+        const entries = getChoiceLog();
+        const rows = ['id,choice,timestamp', ...entries.map((entry) =>
+            `${entry.id},${entry.choice},"${entry.timestamp}"`
+        )];
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'elecciones.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+    }
+};
 
 window.onSpotifyIframeApiReady = (iframeApi) => {
     const spotifyEmbed = document.getElementById('spotify-embed');
